@@ -1,0 +1,91 @@
+-- =======================================================
+--  ZYROX EXECUTOR - BROOKHAVEN PREMIUM ADVERTISEMENT SHOW
+-- =======================================================
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+-- 1. Ekran Kartı (ScreenGui) Oluşturma
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ZyroxPremiumShow"
+ScreenGui.Parent = PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+-- 2. Ana Bildirim Paneli
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 400, 0, 150)
+MainFrame.Position = UDim2.new(0.5, -200, -0.3, 0) -- Ekranın üstünden aşağı kayacak
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+-- Köşeleri yuvarlayalım
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainFrame
+
+-- Premium Altın Çizgi Efekti
+local Border = Instance.new("Frame")
+Border.Size = UDim2.new(1, 0, 0, 4)
+Border.Position = UDim2.new(0, 0, 0, 0)
+Border.BackgroundColor3 = Color3.fromRGB(255, 215, 0) -- Altın Sarısı
+Border.BorderSizePixel = 0
+Border.Parent = MainFrame
+
+-- 3. Yazılar
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.Position = UDim2.new(0, 0, 0, 20)
+Title.Text = "⭐ BROOKHAVEN PREMIUM ⭐"
+Title.TextColor3 = Color3.fromRGB(255, 215, 0)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 24
+Title.BackgroundTransparency = 1
+Title.Parent = MainFrame
+
+local Status = Instance.new("TextLabel")
+Status.Size = UDim2.new(1, 0, 0, 40)
+Status.Position = UDim2.new(0, 0, 0, 70)
+Status.Text = "SUCCESSFULLY UNLOCKED!"
+Status.TextColor3 = Color3.fromRGB(255, 255, 255)
+Status.Font = Enum.Font.Gotham
+Status.TextSize = 18
+Status.BackgroundTransparency = 1
+Status.Parent = MainFrame
+
+local Watermark = Instance.new("TextLabel")
+Watermark.Size = UDim2.new(1, -10, 0, 20)
+Watermark.Position = UDim2.new(0, 0, 1, -25)
+Watermark.Text = "Injected by Zyrox Executor"
+Watermark.TextColor3 = Color3.fromRGB(100, 100, 110)
+Watermark.Font = Enum.Font.Code
+Watermark.TextSize = 12
+Watermark.TextXAlignment = Enum.TextXAlignment.Right
+Watermark.BackgroundTransparency = 1
+Watermark.Parent = MainFrame
+
+-- 4. Ses Efekti (Oyun içi bir başarım sesi)
+local Sound = Instance.new("Sound")
+Sound.SoundId = "rbxassetid://9069609268" -- Havalı bir kilit açma/başarı sesi
+Sound.Volume = 1
+Sound.Parent = MainFrame
+
+-- 5. Animasyon (Yukarıdan Aşağı Kayma Efekti)
+MainFrame:TweenPosition(
+    UDim2.new(0.5, -200, 0.1, 0), -- Yeni pozisyon (Ekranın üst ortası)
+    Enum.EasingDirection.Out,
+    Enum.EasingStyle.Bounce, -- Zıplama efekti
+    1,
+    true
+)
+Sound:Play()
+
+-- 6. 5 Saniye Sonra Kapanma Animasyonu
+task.wait(5)
+MainFrame:TweenPosition(
+    UDim2.new(0.5, -200, 
+    end
+)
